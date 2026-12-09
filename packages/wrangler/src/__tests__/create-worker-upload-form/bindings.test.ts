@@ -487,7 +487,7 @@ describe("createWorkerUploadForm — bindings", () => {
 	});
 
 	describe("federated_credential bindings", () => {
-		it("should upload the provider and its fields flat, omitting unset ones", ({
+		it("should upload the provider and its fields flat, omitting unset ones and `remote`", ({
 			expect,
 		}) => {
 			const bindings: StartDevWorkerInput["bindings"] = {
@@ -496,6 +496,8 @@ describe("createWorkerUploadForm — bindings", () => {
 					provider: "aws",
 					role_arn: "arn:aws:iam::123456789012:role/orders-worker",
 					region: "eu-west-1",
+					// Only for local development: the API refuses it.
+					remote: true,
 				},
 				GMAIL: {
 					type: "federated_credential",

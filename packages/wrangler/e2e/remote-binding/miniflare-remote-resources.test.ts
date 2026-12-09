@@ -991,9 +991,9 @@ if (!CLOUDFLARE_ACCOUNT_ID) {
 	});
 
 	// Separate describe block because oidc_tokens is enabled per account, so a
-	// failed deploy must not fail the shared setup of the other test cases. The
-	// binding isn't available in remote dev, so this deploys a Worker with one
-	// and calls it through a remote service binding.
+	// failed deploy must not fail the shared setup of the other test cases. This
+	// checks the deployed Worker's identity, which a remote binding doesn't have,
+	// so it deploys a Worker with one and calls it through a remote service binding.
 	describe("Remote bindings (oidc_tokens)", () => {
 		it("issues tokens for the identity that wrangler deploy printed", async ({
 			expect,
