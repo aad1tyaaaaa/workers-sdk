@@ -1,5 +1,15 @@
 # @cloudflare/dev-helpers
 
+## 0.0.13
+
+### Patch Changes
+
+- Updated dependencies [[`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb), [`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb), [`af31bb3`](https://github.com/cloudflare/workers-sdk/commit/af31bb339e1f9fbe12581160fcde973991ff8f36)]:
+  - @cloudflare/workers-utils@0.64.1
+  - @cloudflare/config@1.1.2
+  - @cloudflare/containers-shared@0.29.3
+  - miniflare@5.20261209.0
+
 ## 0.0.12
 
 ### Patch Changes

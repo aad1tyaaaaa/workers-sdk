@@ -1,5 +1,25 @@
 # wrangler
 
+## 4.173.2
+
+### Patch Changes
+
+- [#17558](https://github.com/cloudflare/workers-sdk/pull/17558) [`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `DEFAULT_COMPAT_DATE` to 2026-12-09
+  
+  Use the bundled workerd release's compatibility date by default when scaffolding new projects or when no compatibility date is configured.
+
+- [#17558](https://github.com/cloudflare/workers-sdk/pull/17558) [`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update dependencies of "miniflare", "wrangler"
+  
+  The following dependency versions have been updated:
+  
+  | Dependency                | From         | To           |
+  | ------------------------- | ------------ | ------------ |
+  | @cloudflare/workers-types | 5.20261208.1 | 5.20261209.1 |
+  | workerd                   | 1.20261208.1 | 1.20261209.1 |
+- Updated dependencies [[`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb), [`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb), [`af31bb3`](https://github.com/cloudflare/workers-sdk/commit/af31bb339e1f9fbe12581160fcde973991ff8f36)]:
+  - @cloudflare/workers-utils@0.64.1
+  - miniflare@5.20261209.0
+
 ## 4.173.1
 
 ### Patch Changes

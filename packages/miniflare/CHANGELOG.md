@@ -1,5 +1,28 @@
 # miniflare
 
+## 5.20261209.0
+
+### Minor Changes
+
+- [#17318](https://github.com/cloudflare/workers-sdk/pull/17318) [`af31bb3`](https://github.com/cloudflare/workers-sdk/commit/af31bb339e1f9fbe12581160fcde973991ff8f36) Thanks [@natewong1313](https://github.com/natewong1313)! - Support `clip()` and `generateToken()` options in the local Stream binding
+  
+  The local Stream binding now supports `env.STREAM.clip()`, the options accepted by `video(id).generateToken()`, and BCP 47 language validation in `video(id).captions.get()`, `captions.list(language)`, and `captions.delete()`.
+
+### Patch Changes
+
+- [#17558](https://github.com/cloudflare/workers-sdk/pull/17558) [`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `DEFAULT_COMPAT_DATE` to 2026-12-09
+  
+  Use the bundled workerd release's compatibility date by default when scaffolding new projects or when no compatibility date is configured.
+
+- [#17558](https://github.com/cloudflare/workers-sdk/pull/17558) [`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update dependencies of "miniflare", "wrangler"
+  
+  The following dependency versions have been updated:
+  
+  | Dependency                | From         | To           |
+  | ------------------------- | ------------ | ------------ |
+  | @cloudflare/workers-types | 5.20261208.1 | 5.20261209.1 |
+  | workerd                   | 1.20261208.1 | 1.20261209.1 |
+
 ## 5.20261208.1
 
 ### Minor Changes

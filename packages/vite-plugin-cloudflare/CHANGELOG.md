@@ -1,5 +1,22 @@
 # @cloudflare/vite-plugin
 
+## 2.0.4
+
+### Patch Changes
+
+- [#17558](https://github.com/cloudflare/workers-sdk/pull/17558) [`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `DEFAULT_COMPAT_DATE` to 2026-12-09
+  
+  Use the bundled workerd release's compatibility date by default when scaffolding new projects or when no compatibility date is configured.
+
+- [#17498](https://github.com/cloudflare/workers-sdk/pull/17498) [`72c1ff4`](https://github.com/cloudflare/workers-sdk/commit/72c1ff456072a7810b81d7a98391861bea832887) Thanks [@apeacock1991](https://github.com/apeacock1991)! - Forward the Durable Object `[onHibernate]` lifecycle hook in Vite dev mode
+  
+  Durable Object `[onHibernate]` hooks from `cloudflare:durable-objects` now run when the runtime evicts an idle instance during `vite dev`.
+- Updated dependencies [[`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb), [`1b0449f`](https://github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb), [`af31bb3`](https://github.com/cloudflare/workers-sdk/commit/af31bb339e1f9fbe12581160fcde973991ff8f36)]:
+  - @cloudflare/build-output-utils@1.0.3
+  - @cloudflare/config@1.1.2
+  - @cloudflare/runtime-types@1.0.4
+  - miniflare@5.20261209.0
+
 ## 2.0.3
 
 ### Patch Changes
