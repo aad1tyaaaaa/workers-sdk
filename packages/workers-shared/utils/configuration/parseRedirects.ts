@@ -79,33 +79,6 @@ export function parseRedirects(
 		}
 		const from = fromResult[0];
 
-		if (
-			canCreateStaticRule &&
-			!from.match(SPLAT_REGEX) &&
-			!from.match(PLACEHOLDER_REGEX)
-		) {
-			staticRules += 1;
-
-			if (staticRules > maxStaticRules) {
-				invalid.push({
-					message: `Maximum number of static rules supported is ${maxStaticRules}. Skipping line.`,
-				});
-				continue;
-			}
-		} else {
-			dynamicRules += 1;
-			canCreateStaticRule = false;
-
-			if (dynamicRules > maxDynamicRules) {
-				invalid.push({
-					message: `Maximum number of dynamic rules supported is ${maxDynamicRules}. Skipping remaining ${
-						lines.length - i
-					} lines of file.`,
-				});
-				break;
-			}
-		}
-
 		const toResult = validateUrl(str_to, false, false, true, true);
 		if (toResult[0] === undefined) {
 			invalid.push({
@@ -151,16 +124,6 @@ export function parseRedirects(
 			continue;
 		}
 
-		if (seen_paths.has(from)) {
-			invalid.push({
-				line,
-				lineNumber: i + 1,
-				message: `Ignoring duplicate rule for path ${from}.`,
-			});
-			continue;
-		}
-		seen_paths.add(from);
-
 		if (status === 200) {
 			if (urlHasHost(to)) {
 				invalid.push({
@@ -171,6 +134,45 @@ export function parseRedirects(
 				continue;
 			}
 		}
+
+		if (seen_paths.has(from)) {
+			invalid.push({
+				line,
+				lineNumber: i + 1,
+				message: `Ignoring duplicate rule for path ${from}.`,
+			});
+			continue;
+		}
+
+		// Only count rules that passed validation towards the static/dynamic limits.
+		if (
+			canCreateStaticRule &&
+			!from.match(SPLAT_REGEX) &&
+			!from.match(PLACEHOLDER_REGEX)
+		) {
+			staticRules += 1;
+
+			if (staticRules > maxStaticRules) {
+				invalid.push({
+					message: `Maximum number of static rules supported is ${maxStaticRules}. Skipping line.`,
+				});
+				continue;
+			}
+		} else {
+			dynamicRules += 1;
+			canCreateStaticRule = false;
+
+			if (dynamicRules > maxDynamicRules) {
+				invalid.push({
+					message: `Maximum number of dynamic rules supported is ${maxDynamicRules}. Skipping remaining ${
+						lines.length - i
+					} lines of file.`,
+				});
+				break;
+			}
+		}
+
+		seen_paths.add(from);
 
 		rules.push({ from, to, status, lineNumber: i + 1 });
 	}

@@ -212,6 +212,40 @@ test("parseRedirects should reject a combination of lots of static and dynamic r
 	});
 });
 
+test("parseRedirects should not count rejected rules towards the rule limits", ({
+	expect,
+}) => {
+	const input = `
+/a /b 999
+/a /c
+/d/* https://example.com/:splat 200
+/d/* /e/:splat
+`;
+
+	expect(
+		parseRedirects(input, { maxStaticRules: 1, maxDynamicRules: 1 })
+	).toEqual({
+		rules: [
+			{ from: "/a", to: "/c", status: 302, lineNumber: 3 },
+			{ from: "/d/*", to: "/e/:splat", status: 302, lineNumber: 5 },
+		],
+		invalid: [
+			{
+				line: "/a /b 999",
+				lineNumber: 2,
+				message:
+					"Valid status codes are 200, 301, 302 (default), 303, 307, or 308. Got 999.",
+			},
+			{
+				line: "/d/* https://example.com/:splat 200",
+				lineNumber: 4,
+				message:
+					"Proxy (200) redirects can only point to relative paths. Got https://example.com/:splat",
+			},
+		],
+	});
+});
+
 test("parseRedirects should reject malformed URLs", ({ expect }) => {
 	const input = `
   # Spaces rejected on token length
